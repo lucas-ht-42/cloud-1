@@ -1,0 +1,15 @@
+- hosts: all
+  become: true
+  tasks:
+    - name: Install Docker
+      import_tasks: ./tasks/docker.ansible.yaml
+
+    - name: Copy project files
+      copy:
+        src: ./srcs/
+        dest: /var/www/cloud-1/
+
+    - name: Run Docker Compose
+      command:
+        cmd: docker compose up --build -d
+        chdir: /var/www/cloud-1/

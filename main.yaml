@@ -1,42 +1,15 @@
 - hosts: all
   become: true
   tasks:
-    - name: Update apt cache
-      apt:
-        update_cache: yes
-
-    - name: Install required system packages
-      apt:
-        name: "{{ item }}"
-        state: present
-      loop:
-        - apt-transport-https
-        - ca-certificates
-        - curl
-        - gnupg-agent
-        - software-properties-common
-
-    - name: Add Docker's official GPG key
-      apt_key:
-        url: https://download.docker.com/linux/ubuntu/gpg
-        state: present
-
-    - name: Add Docker Repository
-      apt_repository:
-        repo: deb https://download.docker.com/linux/ubuntu focal stable
-        state: present
-
-    - name: Ensure Docker is installed
-      apt:
-        name: docker-ce
-        state: present
+    - name: Install Docker
+      import_tasks: ./tasks/docker.ansible.yaml
 
     - name: Copy project files
       copy:
         src: ./srcs/
         dest: /var/www/cloud-1/
 
-    - name: Run Docker Compose
+    - name: Run Services
       command:
-        cmd: docker compose up -d
+        cmd: make up
         chdir: /var/www/cloud-1/

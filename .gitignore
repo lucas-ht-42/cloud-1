@@ -3,3 +3,6 @@
 
 # Environment variables (credentials, SSL certificates, etc.)
 # .env
+
+# SSH keys
+/.ssh/
