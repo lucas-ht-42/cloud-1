@@ -18,7 +18,7 @@ else
         --allow-root;
 
     wp core install                         \
-        --url=$HOSTNAME                     \
+        --url=$HOSTNAME:$PORT               \
         --title=$WP_TITLE                   \
         --admin_user=$WP_ROOT_USER          \
         --admin_password=$WP_ROOT_PASSWORD  \
