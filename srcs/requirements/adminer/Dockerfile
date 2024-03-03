@@ -1,3 +1,11 @@
+FROM alpine:3.18 as builder
+
+RUN apk add --no-cache curl
+
+RUN mkdir -p /var/www/html/ && \
+    curl -L -o /var/www/html/index.php https://github.com/vrana/adminer/releases/download/v4.8.1/adminer-4.8.1.php
+
+
 FROM alpine:3.18
 
 RUN apk update && apk upgrade &&    \
@@ -52,10 +60,15 @@ RUN apk update && apk upgrade &&    \
                                     \
     && rm -f /var/cache/apk/*
 
-RUN mkdir -p /var/www/html/ && \
-    curl -L -o /var/www/html/index.php https://github.com/vrana/adminer/releases/download/v4.8.1/adminer-4.8.1.php
+RUN adduser -S www-data                             \
+                                                    \
+    && mkdir -p /var/log/php81                      \
+    && chown www-data:www-data /var/log/php81
 
-ADD ./conf/www.conf /etc/php81/php-fpm.d/www.conf
-RUN	adduser -S www && addgroup -S www
+COPY --from=builder /var/www/html/index.php /var/www/html/index.php
+COPY ./conf/www.conf /etc/php81/php-fpm.d/www.conf
+
+USER www-data
+WORKDIR /var/www/html/
 
 CMD ["/usr/sbin/php-fpm81", "--nodaemonize"]

@@ -1,8 +1,8 @@
 - hosts: all
   become: true
   tasks:
-    - name: Install Docker
-      import_tasks: ./tasks/docker.ansible.yaml
+    # - name: Install Docker
+    #   import_tasks: ./tasks/docker.ansible.yaml
 
     - name: Copy project files
       copy:
@@ -11,5 +11,5 @@
 
     - name: Run Services
       command:
-        cmd: make up
+        cmd: make re
         chdir: /var/www/cloud-1/

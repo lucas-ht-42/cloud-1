@@ -10,6 +10,8 @@ logs:
 up-logs: up logs
 
 clean: down
-	@-docker compose -f ./srcs/docker-compose.yml down --rmi all -v
+	@-docker compose down --rmi all -v
 
-.PHONY: up down logs up-logs clean
+re: clean up
+
+.PHONY: up down logs up-logs clean re

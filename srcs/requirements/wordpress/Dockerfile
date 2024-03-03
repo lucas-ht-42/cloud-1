@@ -1,10 +1,17 @@
+FROM alpine:3.18 as builder
+
+RUN apk add --no-cache curl
+
+RUN curl -L -o /usr/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+    && chmod +x /usr/bin/wp
+
+
 FROM alpine:3.18
 
 RUN apk update && apk upgrade &&    \
     apk add --no-cache              \
             curl                    \
             mariadb-client          \
-            redis                   \
                                     \
             php81                   \
             php81-fpm               \
@@ -53,17 +60,21 @@ RUN apk update && apk upgrade &&    \
                                     \
     && rm -f /var/cache/apk/*
 
+RUN adduser -S www-data                             \
+                                                    \
+    && mkdir -p /var/www/html                       \
+    && chown -R www-data:www-data /var/www/html     \
+                                                    \
+    && mkdir -p /var/log/php81                      \
+    && chown www-data:www-data /var/log/php81
 
-RUN curl -L -o /usr/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
-    && chmod +x /usr/bin/wp
-
-ADD ./conf/www.conf /etc/php81/php-fpm.d/www.conf
-RUN	adduser -S www && addgroup -S www
-
-ADD ./tools/setup.sh /tmp/setup.sh
+COPY --from=builder /usr/bin/wp /usr/bin/wp
+COPY ./conf/www.conf /etc/php81/php-fpm.d/www.conf
+COPY ./tools/setup.sh /tmp/setup.sh
 RUN chmod +x /tmp/setup.sh
-ENTRYPOINT ["/tmp/setup.sh"]
 
+USER www-data
 WORKDIR /var/www/html/
 
+ENTRYPOINT ["/tmp/setup.sh"]
 CMD ["/usr/sbin/php-fpm81", "--nodaemonize"]

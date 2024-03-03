@@ -5,33 +5,37 @@ if [ -f ./wp-config.php ]; then
 else
     echo "WordPress is not installed, installing...";
 
-    wp core download --locale=en_US --allow-root;
+    wp core download --locale=en_US;
 
-    wp config create                        \
-        --dbname=$MYSQL_DATABASE            \
-        --dbuser=$MYSQL_USER                \
-        --dbpass=$MYSQL_PASSWORD            \
-        --dbhost=mariadb                    \
-        --dbcharset="utf8"                  \
-        --dbcollate="utf8_general_ci"       \
-        --skip-check                        \
-        --allow-root;
+    wp config create                            \
+        --dbname="$MYSQL_DATABASE"              \
+        --dbuser="$MYSQL_USER"                  \
+        --dbpass="$MYSQL_PASSWORD"              \
+        --dbhost=mariadb                        \
+        --dbcharset="utf8"                      \
+        --dbcollate="utf8_general_ci"           \
+        --skip-check;
 
-    wp core install                         \
-        --url=$HOSTNAME:$PORT               \
-        --title=$WP_TITLE                   \
-        --admin_user=$WP_ROOT_USER          \
-        --admin_password=$WP_ROOT_PASSWORD  \
-        --admin_email=$WP_ROOT_MAIL         \
-        --skip-email                        \
-        --allow-root;
+    wp core install                             \
+        --url="$HOSTNAME"                       \
+        --title="$WP_TITLE"                     \
+        --admin_user="$WP_ROOT_USER"            \
+        --admin_password="$WP_ROOT_PASSWORD"    \
+        --admin_email="$WP_ROOT_MAIL"           \
+        --skip-email;
 
-    wp option update home "http://$HOSTNAME:$PORT"    --allow-root
-    wp option update siteurl "http://$HOSTNAME:$PORT" --allow-root
+    wp option update home "$HOSTNAME";
+    wp option update siteurl "$HOSTNAME";
 
-    wp user create $WP_USER $WP_MAIL --role=author --user_pass=$WP_PASSWORD --allow-root;
+    # Install SSL plugins
+    # wp plugin install really-simple-ssl --activate;
+    # wp rsssl activate_ssl;
 
-    wp theme install blocksy --activate --allow-root;
+    # Install theme
+    wp theme install blocksy --activate;
+
+    # Create user
+    wp user create "$WP_USER" "$WP_MAIL" --role=author --user_pass="$WP_PASSWORD";
 
     echo "WordPress has been installed";
 fi;
