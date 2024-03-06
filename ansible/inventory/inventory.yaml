@@ -1,16 +1,10 @@
 ---
 all:
   vars:
-    ansible_ssh_private_key_file: "./.ssh/EC2.pem"
+    ansible_ssh_private_key_file: "./.ssh/aws.pem"
 
 web:
   hosts:
-
-    # web-0:
-    #   ansible_host: "37.187.152.99"
-    #   ansible_user: "debian"
-    #   hostname:     "https://lucash.fr"
-    #   port:         "8002"
 
     web-1:
       ansible_host: "13.38.245.89"
@@ -24,8 +18,8 @@ web:
       hostname:     "http://{{ ansible_host }}"
       port:         "80"
 
-    # web-3:
-    #   ansible_host: "13.38.238.58"
-    #   ansible_user: "ubuntu"
-    #   hostname:     "http://{{ ansible_host }}"
-    #   port:         "80"
+    web-3:
+      ansible_host: "13.38.238.58"
+      ansible_user: "ubuntu"
+      hostname:     "http://{{ ansible_host }}"
+      port:         "80"
