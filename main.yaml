@@ -1,27 +1,36 @@
 - hosts: all
-  become: true
   vars:
     path: "/app/cloud-1"
   vars_files:
     - ./.secrets.yaml
   tasks:
     - name: Install Docker
-      import_tasks: ./ansible/tasks/docker.ansible.yaml
+      import_tasks: ./ansible/tasks/docker.yaml
 
-    - name: Include secrets
-      include_vars: "./.secrets.yaml"
+    - name: Create directory
+      become: true
+      file:
+        path: "{{ path }}"
+        state: directory
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0755'
 
     - name: Copy project files
       copy:
         src: "./app/"
         dest: "{{ path }}/"
 
+    - name: Include secrets
+      include_vars: "./.secrets.yaml"
+
     - name: Generate .env file
       template:
         src: "./ansible/templates/env.j2"
         dest: "{{ path }}/.env"
+        mode: "0400"
 
-    - name: Run docker-compose up
+    - name: Run docker compose up
       community.docker.docker_compose_v2:
         project_src: "{{ path }}"
         state: present
