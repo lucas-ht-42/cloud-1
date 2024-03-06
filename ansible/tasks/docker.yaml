@@ -1,9 +1,10 @@
+---
 - name: Check if Docker is installed
   community.docker.docker_host_info:
   register: docker_host_info
   ignore_errors: true
 
-- name: Setup Docker
+- name: Install Docker
   become: true
   when: docker_host_info is failed
   block:

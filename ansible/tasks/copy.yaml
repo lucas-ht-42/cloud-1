@@ -1,0 +1,14 @@
+---
+- name: Create directory
+  become: true
+  file:
+    path: "{{ path }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: '0755'
+
+- name: Copy project files
+  copy:
+    src: "./app/"
+    dest: "{{ path }}/"
