@@ -12,13 +12,11 @@ services:
     depends_on:
       wordpress:
         condition: service_started
-      adminer:
+      phpmyadmin:
         condition: service_started
-    environment:
-      HOSTNAME:             ${HOSTNAME}
     restart: always
     networks:
-      - inception
+      - cloud-1
 
   wordpress:
     build: ./requirements/wordpress/
@@ -42,7 +40,7 @@ services:
       WP_MAIL:              ${WP_MAIL}
     restart: always
     networks:
-      - inception
+      - cloud-1
 
   mariadb:
     build: ./requirements/mariadb/
@@ -57,17 +55,19 @@ services:
     healthcheck:
       test: mariadb-admin ping --silent
     networks:
-      - inception
+      - cloud-1
 
-  adminer:
-    build: ./requirements/adminer/
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
     depends_on:
       mariadb:
         condition: service_healthy
+    environment:
+      PMA_ABSOLUTE_URI:     "${HOSTNAME}/phpmyadmin/"
+      PMA_ARBITRARY:        1
     restart: always
     networks:
-      - inception
-
+      - cloud-1
 
 volumes:
   wordpress:
@@ -78,6 +78,6 @@ volumes:
 
 
 networks:
-  inception:
-    name: inception
+  cloud-1:
+    name: cloud-1
     driver: bridge

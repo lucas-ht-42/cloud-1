@@ -28,8 +28,10 @@ else
     wp option update siteurl "$HOSTNAME";
 
     # Install SSL plugins
-    # wp plugin install really-simple-ssl --activate;
-    # wp rsssl activate_ssl;
+    if [[ "$HOSTNAME" == https* ]]; then
+        wp plugin install really-simple-ssl --activate;
+        wp rsssl activate_ssl;
+    fi
 
     # Install theme
     wp theme install blocksy --activate;
