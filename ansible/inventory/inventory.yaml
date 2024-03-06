@@ -1,0 +1,14 @@
+web:
+  hosts:
+
+    # web-1:
+    #   ansible_host: "37.187.152.99"
+    #   ansible_user: "debian"
+    #   hostname:     "https://lucash.fr"
+    #   port:         "8002"
+
+    web-2:
+      ansible_host: "15.188.59.67"
+      ansible_user: "ubuntu"
+      hostname:     "http://{{ ansible_host }}"
+      port:         "80"

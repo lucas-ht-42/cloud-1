@@ -6,6 +6,6 @@ RUN apk update && apk upgrade &&        \
                                         \
     && rm -f /var/cache/apk/*
 
-ADD ./requirements/nginx/conf/default.conf /etc/nginx/http.d/default.conf
+ADD ./nginx/conf/default.conf /etc/nginx/http.d/default.conf
 
 ENTRYPOINT ["nginx", "-g", "daemon off;"]

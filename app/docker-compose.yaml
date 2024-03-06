@@ -4,7 +4,7 @@ services:
   nginx:
     build:
       context: .
-      dockerfile: ./requirements/nginx/Dockerfile
+      dockerfile: ./nginx/Dockerfile
     ports:
       - "${PORT}:80"
     volumes_from:
@@ -19,7 +19,7 @@ services:
       - cloud-1
 
   wordpress:
-    build: ./requirements/wordpress/
+    build: ./wordpress/
     volumes:
       - wordpress:/var/www/html
     depends_on:
@@ -43,7 +43,7 @@ services:
       - cloud-1
 
   mariadb:
-    build: ./requirements/mariadb/
+    build: ./mariadb/
     volumes:
       - "mariadb:/var/lib/mysql"
     environment:
