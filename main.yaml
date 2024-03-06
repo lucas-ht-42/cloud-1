@@ -2,11 +2,10 @@
 - hosts: all
   vars_files:
     - ./ansible/vars/main.yaml
+  roles:
+    - ./ansible/roles/docker
 
   tasks:
-    - name: Install Docker
-      import_tasks: ./ansible/tasks/docker.yaml
-
     - name: Copy project files
       import_tasks: ./ansible/tasks/copy.yaml
 

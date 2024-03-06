@@ -13,7 +13,19 @@ web:
     #   port:         "8002"
 
     web-1:
-      ansible_host: "35.180.34.196"
+      ansible_host: "13.38.245.89"
       ansible_user: "ubuntu"
       hostname:     "http://{{ ansible_host }}"
       port:         "80"
+
+    web-2:
+      ansible_host: "13.37.46.90"
+      ansible_user: "ubuntu"
+      hostname:     "http://{{ ansible_host }}"
+      port:         "80"
+
+    # web-3:
+    #   ansible_host: "13.38.238.58"
+    #   ansible_user: "ubuntu"
+    #   hostname:     "http://{{ ansible_host }}"
+    #   port:         "80"
