@@ -1,8 +1,6 @@
 - hosts: all
   vars:
     path: "/app/cloud-1"
-  vars_files:
-    - ./.secrets.yaml
   tasks:
     - name: Install Docker
       import_tasks: ./ansible/tasks/docker.yaml
