@@ -25,7 +25,7 @@ I utilize Ansible, an open-source automation tool, to streamline the installatio
 
 5. Update the path of your SSH key in the `./ansible.cfg` file.
 
-6. Deploy and build the containers by running the `main` playbook:
+6. Deploy and build the containers by running the `site` playbook:
 ```sh
 ansible-playbook site.yaml
 ```
