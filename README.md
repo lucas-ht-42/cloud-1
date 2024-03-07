@@ -21,16 +21,13 @@ I utilize Ansible, an open-source automation tool, to streamline the installatio
 
 2. Create the file `.secrets.yaml` at the project's root. And fill it in following the template.
 
-4. Update the Ansible inventory (`./ansible/inventory/inventory.yaml`) with your hosts and SSH key.
+4. Update the Ansible inventory (`./inventories/hosts.yaml`) with your hosts.
 
-5. Deploy and build the containers by running the `main` playbook:
-```sh
-ansible-playbook main.yaml
-```
+5. Update the path of your SSH key in the `./ansible.cfg` file.
 
-6. Take down and destroy the containers by running the `down` playbook:
+6. Deploy and build the containers by running the `main` playbook:
 ```sh
-ansible-playbook ./ansible/playbooks/down.yaml
+ansible-playbook site.yaml
 ```
 
 ## Limitations

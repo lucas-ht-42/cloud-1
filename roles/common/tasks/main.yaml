@@ -1,0 +1,11 @@
+---
+- name: Copy project files
+  import_tasks: ./tasks/copy.yaml
+
+- name: Generate .env file
+  import_tasks: ./tasks/env.yaml
+
+- name: Create and start services
+  community.docker.docker_compose_v2:
+    project_src: "{{ path }}"
+    state: present
