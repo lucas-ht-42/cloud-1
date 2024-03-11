@@ -3,11 +3,11 @@
   tags: ssh
   stat:
     path: /home/{{ ansible_user }}/.ssh/id_rsa
-  register: ssh_key
+  register: ssh_key_exists
 
 - name: Generate and store SSH keys
   tags: ssh
-  when: "'web' in group_names and not ssh_key.stat.exists"
+  when: "'web' in group_names and not ssh_key_exists.stat.exists"
   block:
     - name: Generate the SSH key
       shell: |
@@ -16,12 +16,11 @@
     - name: Get the public key
       shell: |
         cat /home/{{ ansible_user }}/.ssh/id_rsa.pub
-      register: ssh_output
+      register: ssh_public_key
 
     - name: Store public key in a fact
       set_fact:
-        ssh_public_key: "{{ ssh_output.stdout }}"
-
+        ssh_public_key: "{{ ssh_public_key.stdout }}"
 
 - name: Add the generated keys to the authorized keys of db hosts
   tags: ssh
@@ -30,9 +29,9 @@
     state: present
     key: "{{ hostvars[item]['ssh_public_key'] }}"
   loop: "{{ groups['web'] }}"
-  when: "'db' in group_names"
+  when: "'db' in group_names and hostvars[item]['ssh_public_key'] is defined"
 
-
+# This allows the web hosts to bind the db hosts' port 3306 to their own port 3306
 - name: Create SSH tunnel from web to db hosts
   tags: ssh
   shell: >
@@ -40,4 +39,4 @@
     {{ hostvars[item]['ansible_user'] }}@{{ hostvars[item]['ansible_host'] }}
     -i /home/{{ ansible_user }}/.ssh/id_rsa &
   loop: "{{ groups['db'] }}"
-  when: "'web' in group_names"
+  when: "'web' in group_names and not 'db' in group_names"
