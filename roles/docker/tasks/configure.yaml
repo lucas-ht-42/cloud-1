@@ -1,6 +1,7 @@
 ---
 # Adding the user to the docker group is necessary to run docker commands without sudo
 - name: Add user to docker group
+  tags: docker
   user:
     name: "{{ ansible_user }}"
     groups: docker
@@ -9,4 +10,5 @@
 
 # Forces the handlers to run now, rather than waiting until the end of the play
 - name: Flush handlers
+  tags: docker
   meta: flush_handlers

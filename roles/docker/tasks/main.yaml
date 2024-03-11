@@ -1,18 +1,23 @@
 ---
 - name: Check if Docker is installed
+  tags: docker
   community.docker.docker_host_info:
   register: docker_host_info
   ignore_errors: true
 
 - name: Install Docker
+  tags: docker
   become: true
   when: docker_host_info is failed
   block:
     - name: Install required dependencies
+      tags: docker
       import_tasks: ./dependencies.yaml
 
     - name: Install Docker
+      tags: docker
       import_tasks: ./install.yaml
 
     - name: Configure Docker post installation
+      tags: docker
       import_tasks: ./configure.yaml

@@ -1,5 +1,6 @@
 ---
 # Resetting the SSH connection is necessary to apply the changes to the user's groups.
 - name: reset connection
+  tags: docker
   ansible.builtin.meta:
     reset_connection
