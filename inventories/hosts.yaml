@@ -1,21 +1,24 @@
 ---
 web:
   hosts:
+    # web-1:
+    #   ansible_host: "xxx.xxx.xxx.xxx"
+    #   ansible_user: "ubuntu"
+    #   hostname:     "http://{{ ansible_host }}"
+    #   port:         "80"
 
-    web-1:
-      ansible_host: "xxx.xxx.xxx.xxx"
+    # web-2:
+    #   ansible_host: "xxx.xxx.xxx.xxx"
+    #   ansible_user: "ubuntu"
+    #   hostname:     "http://{{ ansible_host }}"
+    #   port:         "80"
+
+    web-3: &db-1
+      ansible_host: "52.47.124.161"
       ansible_user: "ubuntu"
       hostname:     "http://{{ ansible_host }}"
       port:         "80"
 
-    web-2:
-      ansible_host: "xxx.xxx.xxx.xxx"
-      ansible_user: "ubuntu"
-      hostname:     "http://{{ ansible_host }}"
-      port:         "80"
-
-    web-3:
-      ansible_host: "xxx.xxx.xxx.xxx"
-      ansible_user: "ubuntu"
-      hostname:     "http://{{ ansible_host }}"
-      port:         "80"
+db:
+  hosts:
+    db-1: *db-1

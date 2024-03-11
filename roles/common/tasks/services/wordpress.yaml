@@ -1,0 +1,8 @@
+---
+- name: Run the wordpress service
+  community.docker.docker_compose_v2:
+    project_src: "{{ path }}"
+    services:
+      - wordpress
+    build: always
+    state: present

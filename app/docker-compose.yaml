@@ -9,11 +9,11 @@ services:
       - "${PORT}:80"
     volumes_from:
       - wordpress
-    depends_on:
-      wordpress:
-        condition: service_started
-      phpmyadmin:
-        condition: service_started
+    # depends_on:
+    #   wordpress:
+    #     condition: service_started
+    #   phpmyadmin:
+    #     condition: service_started
     restart: always
     networks:
       - cloud-1
@@ -22,9 +22,9 @@ services:
     build: ./wordpress/
     volumes:
       - wordpress:/var/www/html
-    depends_on:
-      mariadb:
-        condition: service_healthy
+    # depends_on:
+    #   mariadb:
+    #     condition: service_healthy
     environment:
       HOSTNAME:             ${HOSTNAME}
       PORT:                 ${PORT}
@@ -59,9 +59,9 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    depends_on:
-      mariadb:
-        condition: service_healthy
+    # depends_on:
+    #   mariadb:
+    #     condition: service_healthy
     environment:
       PMA_ABSOLUTE_URI:     "${HOSTNAME}/phpmyadmin/"
       PMA_ARBITRARY:        1

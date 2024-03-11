@@ -1,0 +1,8 @@
+---
+- name: Run the mariadb service
+  community.docker.docker_compose_v2:
+    project_src: "{{ path }}"
+    services:
+      - mariadb
+    build: always
+    state: present

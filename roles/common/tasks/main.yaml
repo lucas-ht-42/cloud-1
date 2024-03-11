@@ -5,7 +5,18 @@
 - name: Generate .env file
   import_tasks: ./tasks/env.yaml
 
-- name: Create and start services
-  community.docker.docker_compose_v2:
-    project_src: "{{ path }}"
-    state: present
+- name: Run the web services
+  when: "'web' in group_names"
+  block:
+  - name: Run the nginx service
+    include_tasks: ./tasks/services/nginx.yaml
+
+  - name: Run the wordpress service
+    include_tasks: ./tasks/services/wordpress.yaml
+
+  - name: Run the phpmyadmin service
+    include_tasks: ./tasks/services/phpmyadmin.yaml
+
+- name: Run the mariadb service
+  include_tasks: ./tasks/services/mariadb.yaml
+  when: "'db' in group_names"
