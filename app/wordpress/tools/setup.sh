@@ -11,7 +11,7 @@ else
         --dbname="$MYSQL_DATABASE"              \
         --dbuser="$MYSQL_USER"                  \
         --dbpass="$MYSQL_PASSWORD"              \
-        --dbhost=mariadb                        \
+        --dbhost="172.17.0.1"                   \
         --dbcharset="utf8"                      \
         --dbcollate="utf8_general_ci"           \
         --skip-check;

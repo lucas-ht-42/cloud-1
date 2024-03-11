@@ -1,9 +1,17 @@
 ---
+- name: SSH
+  import_tasks: ./tasks/ssh.yaml
+  when: not ('web' in group_names and 'db' in group_names)
+
 - name: Copy project files
   import_tasks: ./tasks/copy.yaml
 
 - name: Generate .env file
   import_tasks: ./tasks/env.yaml
+
+- name: Run the mariadb service
+  include_tasks: ./tasks/services/mariadb.yaml
+  when: "'db' in group_names"
 
 - name: Run the web services
   when: "'web' in group_names"
@@ -16,7 +24,3 @@
 
   - name: Run the phpmyadmin service
     include_tasks: ./tasks/services/phpmyadmin.yaml
-
-- name: Run the mariadb service
-  include_tasks: ./tasks/services/mariadb.yaml
-  when: "'db' in group_names"
