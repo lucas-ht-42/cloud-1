@@ -33,10 +33,11 @@
   when: "'db' in group_names"
 
 
-
 - name: Create SSH tunnel from web to db hosts
   tags: ssh
-  shell: |
-    nohup ssh -o StrictHostKeyChecking=no -N -L 0.0.0.0:3306:127.0.0.1:3306 -i /home/{{ ansible_user }}/.ssh/id_rsa {{ hostvars[item]['ansible_user'] }}@{{ hostvars[item]['ansible_host'] }} &
+  shell: >
+    nohup ssh -o StrictHostKeyChecking=no -N -L 0.0.0.0:3306:127.0.0.1:3306
+    {{ hostvars[item]['ansible_user'] }}@{{ hostvars[item]['ansible_host'] }}
+    -i /home/{{ ansible_user }}/.ssh/id_rsa &
   loop: "{{ groups['db'] }}"
   when: "'web' in group_names"

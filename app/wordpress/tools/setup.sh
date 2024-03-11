@@ -8,10 +8,10 @@ else
     wp core download --locale=en_US;
 
     wp config create                            \
-        --dbname="$MYSQL_DATABASE"              \
-        --dbuser="$MYSQL_USER"                  \
-        --dbpass="$MYSQL_PASSWORD"              \
-        --dbhost="172.17.0.1"                   \
+        --dbhost="$DB_HOST"                     \
+        --dbname="$DB_DATABASE"                 \
+        --dbuser="$DB_USER"                     \
+        --dbpass="$DB_PASSWORD"                 \
         --dbcharset="utf8"                      \
         --dbcollate="utf8_general_ci"           \
         --skip-check;

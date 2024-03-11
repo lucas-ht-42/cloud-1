@@ -20,10 +20,11 @@ services:
     environment:
       HOSTNAME:             ${HOSTNAME}
       PORT:                 ${PORT}
-      MYSQL_DATABASE:       ${MYSQL_DATABASE}
-      MYSQL_USER:           ${MYSQL_USER}
-      MYSQL_PASSWORD:       ${MYSQL_PASSWORD}
-      MYSQL_ROOT_PASSWORD:  ${MYSQL_ROOT_PASSWORD}
+      DB_HOST:              ${DB_HOST}
+      DB_DATABASE:          ${DB_DATABASE}
+      DB_USER:              ${DB_USER}
+      DB_PASSWORD:          ${DB_PASSWORD}
+      DB_ROOT_PASSWORD:     ${DB_ROOT_PASSWORD}
       WP_ROOT_USER:         ${WP_ROOT_USER}
       WP_ROOT_PASSWORD:     ${WP_ROOT_PASSWORD}
       WP_ROOT_MAIL:         ${WP_ROOT_MAIL}
@@ -41,10 +42,10 @@ services:
     volumes:
       - "mariadb:/var/lib/mysql"
     environment:
-      MYSQL_DATABASE:       ${MYSQL_DATABASE}
-      MYSQL_USER:           ${MYSQL_USER}
-      MYSQL_PASSWORD:       ${MYSQL_PASSWORD}
-      MYSQL_ROOT_PASSWORD:  ${MYSQL_ROOT_PASSWORD}
+      DB_DATABASE:          ${DB_DATABASE}
+      DB_USER:              ${DB_USER}
+      DB_PASSWORD:          ${DB_PASSWORD}
+      DB_ROOT_PASSWORD:     ${DB_ROOT_PASSWORD}
     restart: always
     healthcheck:
       test: mariadb-admin ping --silent

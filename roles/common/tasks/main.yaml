@@ -1,12 +1,15 @@
 ---
 - name: SSH
+  tags: ssh
   import_tasks: ./tasks/ssh.yaml
   when: not ('web' in group_names and 'db' in group_names)
 
 - name: Copy project files
+  tags: copy
   import_tasks: ./tasks/copy.yaml
 
 - name: Generate .env file
+  tags: env
   import_tasks: ./tasks/env.yaml
 
 - name: Run the mariadb service

@@ -1,5 +1,6 @@
 ---
 - name: Create directory
+  tags: copy
   become: true
   file:
     path: "{{ path }}"
@@ -9,6 +10,7 @@
     mode: '0755'
 
 - name: Copy project files
+  tags: copy
   copy:
     src: "./app/"
     dest: "{{ path }}/"
