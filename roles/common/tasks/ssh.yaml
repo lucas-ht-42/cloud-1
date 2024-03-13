@@ -1,4 +1,9 @@
 ---
+# I'm adding the SSH keys of the web hosts to the db hosts' authorized keys.
+# After that, I'm creating an SSH tunnel from the web hosts to the db hosts.
+#
+# This is overkill, I should've simply whitelisted the web hosts' IP addresses.
+
 - name: Check if SSH key already exists
   tags: ssh
   stat:
@@ -22,6 +27,7 @@
       set_fact:
         ssh_public_key: "{{ ssh_public_key.stdout }}"
 
+# FIXME: The conditionals are not working as expected
 - name: Add the generated keys to the authorized keys of db hosts
   tags: ssh
   authorized_key:
@@ -30,6 +36,7 @@
     key: "{{ hostvars[item]['ssh_public_key'] }}"
   loop: "{{ groups['web'] }}"
   when: "'db' in group_names and hostvars[item]['ssh_public_key'] is defined"
+  ignore_errors: true
 
 # This allows the web hosts to bind the db hosts' port 3306 to their own port 3306
 - name: Create SSH tunnel from web to db hosts

@@ -1,0 +1,13 @@
+---
+- name: Generate the config file
+  template:
+    src: "./roles/common/templates/load-balancer.conf.j2"
+    dest: "{{ path }}/nginx/load-balancer/conf/load-balancer.conf"
+
+- name: Run the nginx-load-balancer service
+  community.docker.docker_compose_v2:
+    project_src: "{{ path }}"
+    services:
+      - nginx-load-balancer
+    build: always
+    state: present

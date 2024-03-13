@@ -18,11 +18,15 @@
 - name: Run the web services
   when: "'web' in group_names"
   block:
-  - name: Run the nginx service
-    include_tasks: ./tasks/services/nginx.yaml
+  - name: Run the nginx-web service
+    include_tasks: ./tasks/services/nginx-web.yaml
 
   - name: Run the wordpress service
     include_tasks: ./tasks/services/wordpress.yaml
 
   - name: Run the phpmyadmin service
     include_tasks: ./tasks/services/phpmyadmin.yaml
+
+- name: Run the nginx-load-balancer service
+  include_tasks: ./tasks/services/nginx-load-balancer.yaml
+  when: "'lb' in group_names"

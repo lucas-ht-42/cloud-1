@@ -1,36 +1,33 @@
 version: '3.8'
 
 services:
-  nginx:
-    build:
-      context: .
-      dockerfile: ./nginx/Dockerfile
-    ports:
-      - "${PORT}:80"
-    volumes_from:
-      - wordpress
-    restart: always
-    networks:
-      - cloud-1
-
   wordpress:
     build: ./wordpress/
     volumes:
       - wordpress:/var/www/html
     environment:
-      HOSTNAME:             ${HOSTNAME}
-      PORT:                 ${PORT}
       DB_HOST:              ${DB_HOST}
       DB_DATABASE:          ${DB_DATABASE}
       DB_USER:              ${DB_USER}
       DB_PASSWORD:          ${DB_PASSWORD}
       DB_ROOT_PASSWORD:     ${DB_ROOT_PASSWORD}
+      WP_HOSTNAME:          ${WP_HOSTNAME}
+      WP_TITLE:             ${WP_TITLE}
       WP_ROOT_USER:         ${WP_ROOT_USER}
       WP_ROOT_PASSWORD:     ${WP_ROOT_PASSWORD}
       WP_ROOT_MAIL:         ${WP_ROOT_MAIL}
       WP_USER:              ${WP_USER}
       WP_PASSWORD:          ${WP_PASSWORD}
       WP_MAIL:              ${WP_MAIL}
+    restart: always
+    networks:
+      - cloud-1
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_ABSOLUTE_URI:     "${WP_HOSTNAME}/phpmyadmin/"
+      PMA_ARBITRARY:        1
     restart: always
     networks:
       - cloud-1
@@ -52,11 +49,20 @@ services:
     networks:
       - cloud-1
 
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    environment:
-      PMA_ABSOLUTE_URI:     "${HOSTNAME}/phpmyadmin/"
-      PMA_ARBITRARY:        1
+  nginx-load-balancer:
+    build: ./nginx/load-balancer/
+    ports:
+      - "80:8000"
+    restart: always
+    networks:
+      - cloud-1
+
+  nginx-web:
+    build: ./nginx/web/
+    ports:
+      - "8000:8000"
+    volumes_from:
+      - wordpress
     restart: always
     networks:
       - cloud-1

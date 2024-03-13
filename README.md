@@ -9,6 +9,10 @@ This project's design is to automate the deployment of a containerized WordPress
 
 I utilize Ansible, an open-source automation tool, to streamline the installation of Docker and deploy the Docker Compose.
 
+![cloud-1 diagram](/assets/cloud-1.svg)
+
+
+---
 
 ## Subject
 

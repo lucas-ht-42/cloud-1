@@ -1,8 +1,8 @@
 ---
-- name: Run the nginx service
+- name: Run the nginx-web service
   community.docker.docker_compose_v2:
     project_src: "{{ path }}"
     services:
-      - nginx
+      - nginx-web
     build: always
     state: present

@@ -17,18 +17,18 @@ else
         --skip-check;
 
     wp core install                             \
-        --url="$HOSTNAME"                       \
+        --url="$WP_HOSTNAME"                    \
         --title="$WP_TITLE"                     \
         --admin_user="$WP_ROOT_USER"            \
         --admin_password="$WP_ROOT_PASSWORD"    \
         --admin_email="$WP_ROOT_MAIL"           \
         --skip-email;
 
-    wp option update home "$HOSTNAME";
-    wp option update siteurl "$HOSTNAME";
+    wp option update home "$WP_HOSTNAME";
+    wp option update siteurl "$WP_HOSTNAME";
 
     # Install SSL plugins
-    if [[ "$HOSTNAME" == https* ]]; then
+    if [[ "$WP_HOSTNAME" == "https*" ]]; then
         wp plugin install really-simple-ssl --activate;
         wp rsssl activate_ssl;
     fi

@@ -2,30 +2,23 @@
 # You need at least one host in the web group and one host in the db group
 web:
   hosts:
-    host-1: &host-1
-      ansible_host: "13.38.61.177"
-      ansible_user: "ubuntu"
-      hostname:     "http://{{ ansible_host }}"
-      port:         "80"
-
     host-2:
-      ansible_host: "35.181.50.195"
+      ansible_host: "51.44.11.29"
       ansible_user: "ubuntu"
-      hostname:     "http://{{ ansible_host }}"
-      port:         "80"
+      wp_hostname:  "http://{{ hostvars['host-1'].ansible_host }}"
 
     host-3:
-      ansible_host: "13.38.90.75"
+      ansible_host: "51.44.19.55"
       ansible_user: "ubuntu"
-      hostname:     "http://{{ ansible_host }}"
-      port:         "80"
+      wp_hostname:  "http://{{ hostvars['host-1'].ansible_host }}"
 
 db:
   hosts:
-    host-1: *host-1
+    host-1: &host-1
+      ansible_host: "35.181.50.148"
+      ansible_user: "ubuntu"
+      wp_hostname:  "http://{{ hostvars['host-1'].ansible_host }}"
 
-    # host-2:
-    #   ansible_host: "15.188.3.121"
-    #   ansible_user: "ubuntu"
-    #   hostname:     "http://{{ ansible_host }}"
-    #   port:         "80"
+lb:
+  hosts:
+    host-1: *host-1

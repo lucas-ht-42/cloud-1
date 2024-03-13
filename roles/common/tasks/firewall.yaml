@@ -1,0 +1,3 @@
+---
+- name: Allow traffic from web to db
+  tags: firewall
